@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>שאלון סינון לליווי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --border: #ffe4cc;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #ff7a1a;
+    --accent-hover: #e8650a;
+    --accent-soft: #fff4ea;
+    --error: #ef4444;
+    --success: #10b981;
+  }
+  body {
+    font-family: 'Heebo', -apple-system, sans-serif;
+    background: linear-gradient(180deg, #fff8f0 0%, #ffffff 400px);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .header .accent { color: var(--accent); }
+  .header p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px rgba(255, 122, 26, 0.06);
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .field { margin-bottom: 24px; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+  .question-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 50%;
+    font-weight: 900;
+    font-size: 14px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  .question-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .question-hint {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+  input[type="text"], input[type="tel"], input[type="email"], textarea, select {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.15);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  button[type="submit"] {
+    width: 100%;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 18px 32px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    margin-top: 12px;
+    box-shadow: 0 8px 20px rgba(255, 122, 26, 0.3);
+  }
+  button[type="submit"]:hover:not(:disabled) { background: var(--accent-hover); }
+  button[type="submit"]:active { transform: scale(0.99); }
+  button[type="submit"]:disabled { opacity: 0.6; cursor: not-allowed; }
+  .status {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+    display: none;
+  }
+  .status.show { display: block; }
+  .status.success { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid var(--success); }
+  .status.error { background: rgba(239, 68, 68, 0.1); color: var(--error); border: 1px solid var(--error); }
+  .intro-note {
+    background: var(--accent-soft);
+    border-right: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 28px;
+    color: #7a4a1a;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>שאלון סינון <span class="accent">לליווי</span></h1>
+    <p>כדי לוודא שהליווי באמת מתאים לך (ולי), אבקש שתענה בכנות מלאה. ככל שתהיה אמיתי יותר — כך אדע אם אני האדם הנכון להוביל אותך לשלב הבא.</p>
+  </div>
+
+  <form id="screeningForm">
+    <div class="section">
+      <div class="section-title">פרטים בסיסיים</div>
+      <div class="row">
+        <div class="field">
+          <label for="fullName">שם מלא</label>
+          <input type="text" id="fullName" name="fullName" required />
+        </div>
+        <div class="field">
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="email">אימייל</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="field">
+          <label for="business">תחום העיסוק / סוג העסק</label>
+          <input type="text" id="business" name="business" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="businessAge">כמה זמן העסק פעיל?</label>
+        <input type="text" id="businessAge" name="businessAge" placeholder="לדוגמה: שנתיים וחצי" required />
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">חלק א׳ — המצב הנוכחי</div>
+
+      <div class="field">
+        <div class="question-title"><span class="question-num">1</span>הכנסות מול מחיר אנרגטי</div>
+        <div class="question-hint">מה ממוצע ההכנסות החודשי שלך כיום, ומה ה"מחיר האנרגטי" שאתה משלם כדי להחזיק את הסכום הזה? האם אתה מסיים את החודש סחוט לחלוטין, או שיש לך אוויר לנשימה?</div>
+        <label for="income">טווח ההכנסות החודשי</label>
+        <select id="income" name="income" required>
+          <option value="">בחר טווח</option>
+          <option>פחות מ-15K</option>
+          <option>15K–20K</option>
+          <option>20K–25K</option>
+          <option>25K–30K</option>
+          <option>מעל 30K</option>
+        </select>
+        <label for="energyPrice" style="margin-top:16px;">המחיר האנרגטי</label>
+        <textarea id="energyPrice" name="energyPrice" required placeholder="תאר במילים שלך — איך אתה מרגיש בסוף החודש?"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="question-title"><span class="question-num">2</span>תקרת הזכוכית השיווקית</div>
+        <div class="question-hint">מהו האתגר המרכזי שלך כיום בהבאת לקוחות חדשים? האם אתה מרגיש שאתה נאלץ "לשים מסכה" או לעשות שיווק שמרגיש מאולץ/אגרסיבי כדי שזה יעבוד?</div>
+        <textarea id="marketingChallenge" name="marketingChallenge" required></textarea>
+      </div>
+
+      <div class="field">
+        <div class="question-title"><span class="question-num">3</span>טראומת ניסיון — מה כבר ניסית</div>
+        <div class="question-hint">מה הדבר המרכזי שניסית עד היום כדי לפרוץ את תקרת ההכנסות (יועצים, קורסים, סוכנויות, מנטורים)? על כמה כסף וזמן מדובר — ולמה זה לא עבד?</div>
+        <textarea id="pastAttempts" name="pastAttempts" required></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">חלק ב׳ — החסמים הרגשיים</div>
+
+      <div class="field">
+        <div class="question-title"><span class="question-num">4</span>רגע ההתנגדות במכירה</div>
+        <div class="question-hint">כשאתה מציג את המחיר שלך והלקוח אומר "זה יקר לי" — מה קורה לך באותו רגע בגוף ובראש? האם אתה מתחיל להצטדק, מתכווץ, או מוותר מראש?</div>
+        <textarea id="priceObjection" name="priceObjection" required></textarea>
+      </div>
+
+      <div class="field">
+        <div class="question-title"><span class="question-num">5</span>איכות הלידים ושואבי אנרגיה</div>
+        <div class="question-hint">מאיפה מגיעים רוב הלידים שלך היום, וכמה אחוז מהם מתגלים כ"שואבי אנרגיה" או לקוחות טרחנים שמוציאים לך את החשק לעבוד?</div>
+        <textarea id="leadsQuality" name="leadsQuality" required></textarea>
+      </div>
+
+      <div class="field">
+        <div class="question-title"><span class="question-num">6</span>גבולות ועבודה בחינם</div>
+        <div class="question-hint">כמה שעות בשבוע אתה עובד נטו על העסק, וכמה שעות מתוכן הן עבודה "בחינם" (מענה מחוץ לשעות, הכלה אקסטרה) רק כי לא נעים לך מהלקוח?</div>
+        <textarea id="overGiving" name="overGiving" required></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">חלק ג׳ — מבחן הקריסה</div>
+      <div class="field">
+        <div class="question-title"><span class="question-num">7</span>השאלה החשובה ביותר</div>
+        <div class="question-hint">אם מחר בבוקר נכפיל לך את כמות הלקוחות המשלמים — האם אתה חוגג ופותח שמפניה, או שאתה חווה חרדה ופחד מקריסה ועומס בלתי אפשרי? היה כן לחלוטין.</div>
+        <textarea id="collapseTest" name="collapseTest" required style="min-height:140px;"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="intro-note">
+        לפני שתשלח — קח רגע, ותוודא שענית מתוך אמת. השאלון הזה הוא הבסיס לשיחה שלנו. אם הוא יהיה שטחי, השיחה תהיה שטחית.
+      </div>
+      <button type="submit" id="submitBtn">שלח את השאלון</button>
+      <div class="status" id="status"></div>
+    </div>
+  </form>
+</div>
+
+<script>
+  const WEBHOOK_URL = 'https://hook.eu1.make.com/arv6rbeokptv2y9tnp1gci2sylch1b6w';
+
+  const form = document.getElementById('screeningForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'שולח...';
+    status.className = 'status';
+
+    const formData = new FormData(form);
+    const payload = {
+      submittedAt: new Date().toISOString(),
+      source: 'screening-questionnaire',
+    };
+    formData.forEach((value, key) => { payload[key] = value; });
+
+    try {
+      const response = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error('Server returned ' + response.status);
+
+      status.textContent = 'תודה! השאלון נשלח בהצלחה. אחזור אליך בהקדם.';
+      status.className = 'status success show';
+      form.reset();
+      submitBtn.textContent = 'נשלח ✓';
+    } catch (err) {
+      console.error(err);
+      status.textContent = 'אירעה שגיאה בשליחה. נסה שוב או פנה ישירות.';
+      status.className = 'status error show';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'שלח את השאלון';
+    }
+  });
+</script>
+</body>
+</html>
